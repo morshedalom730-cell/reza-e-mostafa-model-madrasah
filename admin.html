@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel - REZA-E MUSTAFA D. MODEL MADRASA</title>
-    <!-- URL Favicon Logo Fix -->
+    <!-- URL Favicon Logo -->
     <link rel="icon" type="image/jpeg" href="https://i.ibb.co.com/jP4YpCjX/annur-logo.jpg">
     
     <script src="https://cdn.tailwindcss.com"></script>
@@ -20,45 +20,12 @@
         .font-montserrat { font-family: 'Montserrat', sans-serif; }
         .arabic-calligraphy { font-family: 'Aref Ruqaa', 'Amiri', serif; letter-spacing: 0px; line-height: 1.3; }
         
-        /* EXACT 1-PAGE A4 SYSTEM */
-        .a4-print-wrapper {
-            width: 794px; height: 1060px; max-height: 1060px; background-color: #ffffff; margin: 0 auto;
-            position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); box-sizing: border-box;
-        }
-        .islamic-a4-sheet {
-            width: 794px; height: 1060px; max-height: 1060px; background: #ffffff;
-            border: 14px solid #1e3a8a; 
-            padding: 6px; box-sizing: border-box;
-            display: flex; flex-direction: column; justify-content: space-between;
-        }
-        .blue-inner-border {
-            border: 3px double #d97706; border-radius: 6px;
-            width: 100%; height: 100%; flex-grow: 1; padding: 22px 28px; box-sizing: border-box; 
-            display: flex; flex-direction: column; justify-content: space-between; position: relative; background: #fdfdfd;
-        }
-        .marksheet-large-watermark {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 460px; height: 460px; opacity: 0.04; pointer-events: none; z-index: 1; object-fit: contain; filter: grayscale(100%);
-        }
-
-        .student-info-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
-            background: #f8fafc; border: 1.5px solid #e2e8f0; padding: 14px 16px; border-radius: 6px; position: relative; z-index: 10;
-        }
-        .info-item { display: flex; font-family: 'Montserrat', sans-serif; font-size: 13.5px; color: #0f172a; line-height: 1.4; }
-        .info-item span.label { font-weight: 700; width: 130px; color: #475569; }
-        .info-item span.value { font-weight: 800; text-transform: uppercase; }
-
         @media print {
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
             html, body { background: #ffffff !important; padding: 0 !important; margin: 0 !important; height: 100% !important; overflow: hidden !important; }
             body * { visibility: hidden !important; }
             #printable-area, #printable-area * { visibility: visible !important; }
-            #printable-area { 
-                display: flex !important; justify-content: center; align-items: flex-start;
-                position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; margin: 0 !important; padding: 0 !important;
-            }
-            .a4-print-wrapper { box-shadow: none !important; margin: 0 auto !important; page-break-inside: avoid !important; break-inside: avoid !important; }
+            #printable-area { display: flex !important; justify-content: center; align-items: flex-start; position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
             @page { margin: 0 !important; }
             .no-print { display: none !important; }
         }
@@ -92,15 +59,6 @@
         </nav>
 
         <div class="container mx-auto px-4 pt-8 max-w-7xl space-y-6">
-            
-            <div class="bg-slate-800 text-white p-4 rounded-2xl flex justify-between items-center shadow-xl">
-                <div class="flex items-center gap-2">
-                    <h2 class="text-sm md:text-base font-bold">Cloud Synced & Protected</h2>
-                    <span id="cloud-status-indicator" class="bg-green-500 text-[10px] text-white px-2 py-0.5 rounded-full font-bold">Live Synced</span>
-                </div>
-                <button onclick="clearAllSystemStorageWithPassword()" class="bg-red-600 hover:bg-red-700 text-xs px-3 py-1.5 rounded-lg text-white font-bold transition shadow"><i class="fa-solid fa-trash mr-1"></i> Factory Reset DB</button>
-            </div>
-
             <!-- TAB 1: STUDENTS -->
             <div id="sec-students" class="space-y-6">
                 <div class="bg-white p-6 rounded-2xl shadow-xl border border-slate-200">
@@ -127,9 +85,7 @@
                         <div>
                             <label class="block font-bold mb-1 text-slate-600">Accommodation *</label>
                             <select id="reg-accommodation" required class="w-full p-2.5 border border-slate-300 rounded-xl bg-slate-50 font-bold outline-none cursor-pointer">
-                                <option value="Non-Residential">Non-Residential</option>
-                                <option value="Residential">Residential</option>
-                                <option value="Day Care">Day Care</option>
+                                <option value="Non-Residential">Non-Residential</option><option value="Residential">Residential</option><option value="Day Care">Day Care</option>
                             </select>
                         </div>
 
@@ -137,8 +93,7 @@
                         <div>
                             <label class="block font-bold mb-1 text-slate-600">Status</label>
                             <select id="reg-status" class="w-full p-2.5 border border-slate-300 rounded-xl bg-slate-50 font-bold outline-none">
-                                <option value="Active" selected>Active</option>
-                                <option value="Deactivated">Deactivated</option>
+                                <option value="Active" selected>Active</option><option value="Deactivated">Deactivated</option>
                             </select>
                         </div>
                         <div class="md:col-span-2 flex justify-end mt-2">
@@ -164,8 +119,7 @@
                                 <tr class="bg-slate-800 text-white">
                                     <th class="p-3 border border-slate-700 text-center">Photo</th>
                                     <th class="p-3 border border-slate-700">ID</th><th class="p-3 border border-slate-700">Name</th>
-                                    <th class="p-3 border border-slate-700">Class</th><th class="p-3 border border-slate-700">Type</th>
-                                    <th class="p-3 border border-slate-700">Mobile</th><th class="p-3 border border-slate-700">Status</th>
+                                    <th class="p-3 border border-slate-700">Class</th><th class="p-3 border border-slate-700 text-center">Status</th>
                                     <th class="p-3 border border-slate-700 text-center">Action</th>
                                 </tr>
                             </thead>
@@ -175,15 +129,19 @@
                 </div>
             </div>
 
-            <!-- TAB 2: MARKS ENTRY -->
+            <!-- TAB 2: MARKS ENTRY (WITH NEW ENTRY VS EDIT MODE) -->
             <div id="sec-marks" class="hidden space-y-6">
                 <div class="bg-white p-6 rounded-2xl shadow-xl border border-slate-200 space-y-5">
-                    <div class="flex flex-wrap justify-between items-center border-b border-slate-200 pb-3 gap-2">
-                        <h3 class="text-lg font-extrabold text-slate-800"><i class="fa-solid fa-file-excel text-green-600 mr-2"></i>Results & Marks Entry</h3>
-                        <div class="flex gap-2">
-                            <button onclick="addSubjectColumn()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs px-4 py-2.5 rounded-xl font-bold shadow transition"><i class="fa-solid fa-plus mr-1"></i> Add Subject</button>
-                            <button onclick="syncRegisteredStudentsToResults()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs px-4 py-2.5 rounded-xl font-bold shadow transition"><i class="fa-solid fa-rotate mr-1"></i> Sync Students</button>
+                    <div class="flex flex-col md:flex-row justify-between items-center border-b border-slate-200 pb-4 gap-4">
+                        <h3 class="text-lg font-extrabold text-slate-800"><i class="fa-solid fa-file-excel text-green-600 mr-2"></i>Results Entry Panel</h3>
+                        
+                        <!-- NEW FEATURE: Mode Toggle -->
+                        <div class="bg-slate-100 p-1 rounded-xl flex gap-1 shadow-inner border border-slate-200">
+                            <button onclick="setMarksMode('entry')" id="btn-mode-entry" class="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-bold shadow transition"><i class="fa-solid fa-plus-circle mr-1"></i> New Entry</button>
+                            <button onclick="setMarksMode('edit')" id="btn-mode-edit" class="bg-transparent text-slate-600 px-6 py-2 rounded-lg text-sm font-bold hover:bg-slate-200 transition"><i class="fa-solid fa-pen-to-square mr-1"></i> View & Edit</button>
                         </div>
+                        
+                        <button onclick="addSubjectColumn()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs px-4 py-2 rounded-xl font-bold shadow transition"><i class="fa-solid fa-plus mr-1"></i> Add Subject</button>
                     </div>
 
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 grid grid-cols-2 md:grid-cols-3 gap-4 text-xs">
@@ -205,10 +163,8 @@
                         <div>
                             <label class="block font-bold text-slate-700 mb-1">Exam Term:</label>
                             <select id="admin-global-exam" onchange="loadClassSubjectsAndRender()" class="w-full p-2.5 border border-slate-300 rounded-xl font-bold bg-white text-slate-900 outline-none">
-                                <option value="Monthly Examination">Monthly Examination</option>
-                                <option value="1st Term Examination">1st Term Examination</option>
-                                <option value="Half Yearly Examination">Half Yearly Examination</option>
-                                <option value="2nd Term Examination">2nd Term Examination</option>
+                                <option value="Monthly Examination">Monthly Examination</option><option value="1st Term Examination">1st Term Examination</option>
+                                <option value="Half Yearly Examination">Half Yearly Examination</option><option value="2nd Term Examination">2nd Term Examination</option>
                                 <option value="Annual Examination" selected>Annual Examination</option>
                             </select>
                         </div>
@@ -224,11 +180,11 @@
                 </div>
             </div>
 
-            <!-- TAB 3: ADMIT CARD -->
+            <!-- TAB 3: SUPER ADMIT CARD GENERATOR -->
             <div id="sec-admit" class="hidden space-y-6">
                 <div class="bg-white p-6 rounded-2xl shadow-xl border border-slate-200">
-                    <h3 class="text-lg font-extrabold text-slate-800 mb-2"><i class="fa-solid fa-id-badge text-amber-500 mr-2"></i>Admit Card Generator</h3>
-                    <p class="text-xs font-bold text-slate-500 mb-6">Select Class and Exam to generate Admit Cards for all students, or enter specific IDs.</p>
+                    <h3 class="text-lg font-extrabold text-slate-800 mb-2"><i class="fa-solid fa-id-badge text-amber-500 mr-2"></i>Premium Admit Card Generator</h3>
+                    <p class="text-xs font-bold text-slate-500 mb-6">Create beautifully designed, print-ready admit cards (4 cards perfectly fitted on A4 size).</p>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5 text-sm">
                         <div>
                             <label class="block font-bold text-slate-600 mb-1">Select Class</label>
@@ -241,7 +197,7 @@
                         </div>
                         <div>
                             <label class="block font-bold text-slate-600 mb-1">Exam Name</label>
-                            <input type="text" id="admit-exam-name" value="Annual Examination 2026" class="p-3 border border-slate-300 rounded-xl w-full font-bold outline-none">
+                            <input type="text" id="admit-exam-name" value="Annual Examination 2026" class="p-3 border border-slate-300 rounded-xl w-full font-bold outline-none uppercase">
                         </div>
                         <div>
                             <label class="block font-bold text-slate-600 mb-1">Specific IDs (Optional)</label>
@@ -249,14 +205,12 @@
                         </div>
                     </div>
                     <div class="flex gap-3">
-                        <button onclick="generateAdmitCards()" class="bg-slate-800 text-amber-400 py-3.5 px-6 rounded-xl font-bold text-sm shadow-lg hover:bg-slate-900 transition w-full md:w-auto">Generate Admit Cards</button>
-                        <button onclick="printAdmitCards()" class="bg-green-600 text-white py-3.5 px-6 rounded-xl font-bold text-sm shadow-lg hover:bg-green-700 transition"><i class="fa-solid fa-print"></i> Print (4 Per Page)</button>
+                        <button onclick="generateAdmitCards()" class="bg-slate-800 text-amber-400 py-3.5 px-6 rounded-xl font-bold text-sm shadow-lg hover:bg-slate-900 transition w-full md:w-auto"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Generate Preview</button>
+                        <button onclick="printAdmitCards()" class="bg-green-600 text-white py-3.5 px-6 rounded-xl font-bold text-sm shadow-lg hover:bg-green-700 transition"><i class="fa-solid fa-print mr-2"></i> Print (4 Per Page)</button>
                     </div>
                 </div>
                 
-                <div id="admit-card-container-preview" class="no-print mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Preview will be shown here -->
-                </div>
+                <div id="admit-card-container-preview" class="no-print mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 <div id="admit-card-container-print" class="hidden"></div>
             </div>
 
@@ -320,8 +274,7 @@
                             <div>
                                 <label class="block font-bold text-slate-600 mb-1">Status:</label>
                                 <select id="admin-publish-status" class="w-full p-2 border border-slate-300 rounded-xl font-bold text-slate-900 outline-none">
-                                    <option value="PUBLISHED">Published</option>
-                                    <option value="UNPUBLISHED">Unpublished (Hidden)</option>
+                                    <option value="PUBLISHED">Published</option><option value="UNPUBLISHED">Unpublished (Hidden)</option>
                                 </select>
                             </div>
                             <div>
@@ -343,7 +296,7 @@
     <div id="student-edit-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden no-print backdrop-blur-sm">
         <div class="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl space-y-4 border-[3px] border-slate-800">
             <div class="flex justify-between items-center border-b border-slate-200 pb-2">
-                <h3 class="font-bold text-slate-900 text-base"><i class="fa-solid fa-pen-to-square text-amber-500 mr-2"></i>Edit Student Data</h3>
+                <h3 class="font-bold text-slate-900 text-base"><i class="fa-solid fa-pen-to-square text-amber-500 mr-2"></i>Edit Student</h3>
                 <button onclick="closeStudentEditModal()" class="text-red-600 font-bold text-2xl hover:text-red-800 leading-none">&times;</button>
             </div>
             <form onsubmit="saveEditedStudentData(event)" class="space-y-3 text-xs">
@@ -357,8 +310,6 @@
                 </div>
                 <div><label class="block font-bold mb-1 text-slate-600">Student ID</label><input type="text" id="edit-std-id" required class="w-full p-2 border border-slate-300 rounded-lg font-bold uppercase outline-none"></div>
                 <div><label class="block font-bold mb-1 text-slate-600">Student Name</label><input type="text" id="edit-std-name" required class="w-full p-2 border border-slate-300 rounded-lg font-bold uppercase outline-none"></div>
-                <div><label class="block font-bold mb-1 text-slate-600">Father's Name</label><input type="text" id="edit-std-father" required class="w-full p-2 border border-slate-300 rounded-lg font-bold uppercase outline-none"></div>
-                
                 <div class="grid grid-cols-2 gap-3">
                     <div><label class="block font-bold mb-1 text-slate-600">Class</label><input type="text" id="edit-std-class" readonly class="w-full p-2 border border-slate-300 rounded-lg font-bold bg-slate-100 outline-none"></div>
                     <div>
@@ -368,18 +319,6 @@
                         </select>
                     </div>
                 </div>
-                
-                <div>
-                    <label class="block font-bold mb-1 text-slate-800">Accommodation Status</label>
-                    <select id="edit-std-accommodation" required class="w-full p-2 border border-slate-400 rounded-lg bg-slate-50 font-bold outline-none cursor-pointer">
-                        <option value="Non-Residential">Non-Residential</option>
-                        <option value="Residential">Residential</option>
-                        <option value="Day Care">Day Care</option>
-                    </select>
-                </div>
-
-                <div><label class="block font-bold mb-1 text-slate-600">Mobile</label><input type="tel" id="edit-std-phone" class="w-full p-2 border border-slate-300 rounded-lg font-medium outline-none"></div>
-                
                 <div class="flex gap-3 pt-3">
                     <button type="submit" class="bg-slate-800 text-amber-400 font-bold py-2.5 rounded-xl shadow-md w-full hover:bg-slate-900 transition">Save Changes</button>
                     <button type="button" onclick="closeStudentEditModal()" class="bg-gray-300 text-slate-700 font-bold py-2.5 rounded-xl shadow-md w-1/3 hover:bg-gray-400 transition">Cancel</button>
@@ -404,646 +343,4 @@
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
 
-        let universalLogo = localStorage.getItem('m3_logo') || 'https://i.ibb.co.com/jP4YpCjX/annur-logo.jpg';
-        let madrasahName = 'REZA-E MUSTAFA D. MODEL MADRASA'; 
-        let resultPublishStatus = 'PUBLISHED'; let resultPublishDatetime = '';
-        
-        let subjectConfig = [
-            { name: 'Al Quran', full: 100, type: 'Main' }, { name: 'Arabic', full: 100, type: 'Main' },
-            { name: 'Bangla', full: 100, type: 'Main' }, { name: 'English', full: 100, type: 'Main' },
-            { name: 'Mathematics', full: 100, type: 'Main' }
-        ];
-
-        let classSubjectConfig = {}; 
-        let currentClassSubjects = [];
-        let registeredStudents = JSON.parse(localStorage.getItem('m3_db')) || [];
-        let excelStudents = []; // This will now hold ONLY the currently selected exam's students
-
-        function switchTab(tabId) {
-            ['students','marks','attendance','settings','admit'].forEach(t => {
-                const sec = document.getElementById(`sec-${t}`);
-                const tab = document.getElementById(`tab-${t}`);
-                if(sec) sec.classList.add('hidden');
-                if(tab) {
-                    tab.classList.remove('text-amber-400', 'border-b-2', 'border-amber-400');
-                    tab.classList.add('text-slate-300');
-                }
-            });
-            document.getElementById(`sec-${tabId}`).classList.remove('hidden');
-            document.getElementById(`tab-${tabId}`).classList.add('text-amber-400', 'border-b-2', 'border-amber-400');
-            document.getElementById(`tab-${tabId}`).classList.remove('text-slate-300');
-            document.getElementById('printable-area').classList.add('hidden');
-            
-            // Load marks if switched to marks tab
-            if(tabId === 'marks') loadClassSubjectsAndRender();
-        }
-
-        function checkAdminLogin() {
-            const pass = document.getElementById('login-password').value;
-            const adminPass = localStorage.getItem('m3_pass') || '1234';
-            if (pass === adminPass) {
-                document.getElementById('login-screen').classList.add('hidden');
-                document.getElementById('admin-dashboard').classList.remove('hidden');
-                applyAdminUniversalLogo(); initAdminFirebaseSync();
-            } else { alert('Incorrect Password!'); }
-        }
-
-        function applyAdminUniversalLogo() { document.querySelectorAll('.universal-logo-target').forEach(img => img.src = universalLogo); }
-
-        function initAdminFirebaseSync() {
-            db.ref('m3_settings/logo').on('value', snap => { if(snap.exists()) { universalLogo = snap.val(); applyAdminUniversalLogo(); }});
-            db.ref('m3_settings/publishStatus').on('value', snap => { if(snap.exists()) { resultPublishStatus = snap.val(); loadPublishSettings(); }});
-            db.ref('m3_settings/publishDatetime').on('value', snap => { if(snap.exists()) { resultPublishDatetime = snap.val(); loadPublishSettings(); }});
-            db.ref('m3_settings/classSubjects').on('value', snap => { 
-                if (snap.exists()) { classSubjectConfig = snap.val(); }
-            });
-            
-            db.ref('m3_students').on('value', snap => {
-                if (snap.exists()) {
-                    registeredStudents = Object.values(snap.val());
-                    try { localStorage.setItem('m3_db', JSON.stringify(registeredStudents)); } catch(e){}
-                }
-                renderStudentDBTable();
-            });
-            
-            // Note: m3_results auto-sync is removed to prevent overwriting issues. 
-            // It is now fetched on demand inside loadClassSubjectsAndRender()
-        }
-
-        function compressImage(file, maxWidth = 250, maxHeight = 250, quality = 0.7) {
-            return new Promise((resolve) => {
-                const reader = new FileReader(); reader.readAsDataURL(file);
-                reader.onload = (e) => {
-                    const img = new Image(); img.src = e.target.result;
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        let w = img.width, h = img.height;
-                        if(w > h) { if(w > maxWidth) { h *= maxWidth/w; w = maxWidth; } } else { if(h > maxHeight) { w *= maxHeight/h; h = maxHeight; } }
-                        canvas.width = w; canvas.height = h;
-                        canvas.getContext('2d').drawImage(img, 0, 0, w, h); resolve(canvas.toDataURL('image/jpeg', quality));
-                    };
-                };
-            });
-        }
-
-        // REGISTRATION
-        async function handleRegisterStudent(e) {
-            e.preventDefault();
-            const btn = document.getElementById('reg-submit-btn'); const origText = btn.innerHTML;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Saving...'; btn.disabled = true;
-
-            try {
-                const id = document.getElementById('reg-id').value.trim().toUpperCase();
-                const name = document.getElementById('reg-name').value.trim().toUpperCase();
-                const father = document.getElementById('reg-father').value.trim().toUpperCase();
-                const stdClass = document.getElementById('reg-class').value;
-                const phone = document.getElementById('reg-phone').value.trim() || 'N/A';
-                const status = document.getElementById('reg-status').value;
-                const accommodation = document.getElementById('reg-accommodation').value; 
-                const photoInput = document.getElementById('reg-photo-file');
-
-                if (!id || !name) throw new Error("Missing ID or Name");
-                if (registeredStudents.some(s => s.id === id)) { alert(`ID '${id}' is already registered!`); btn.innerHTML = origText; btn.disabled = false; return; }
-
-                let photoBase64 = 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png';
-                if (photoInput.files && photoInput.files[0]) photoBase64 = await compressImage(photoInput.files[0], 250, 250, 0.7);
-
-                const newStudent = { id, name, father, class: stdClass, phone, status, accommodation, photo: photoBase64 };
-                registeredStudents.unshift(newStudent);
-                try { localStorage.setItem('m3_db', JSON.stringify(registeredStudents)); } catch(err){}
-                
-                renderStudentDBTable();
-                db.ref('m3_students/' + id).set(newStudent).catch(err => console.error(err));
-
-                document.getElementById('reg-name').value = ''; document.getElementById('reg-father').value = '';
-                document.getElementById('reg-id').value = ''; document.getElementById('reg-phone').value = '';
-                photoInput.value = '';
-                alert(`Student ${name} registered successfully!`);
-            } catch (error) { alert(error.message); }
-            btn.innerHTML = origText; btn.disabled = false;
-        }
-
-        function renderStudentDBTable() {
-            const tbody = document.getElementById('student-db-table-body');
-            const q = document.getElementById('student-db-search') ? document.getElementById('student-db-search').value.toUpperCase().trim() : '';
-            const cSearch = document.getElementById('student-db-search-class') ? document.getElementById('student-db-search-class').value : 'ALL';
-            
-            if(!tbody) return; tbody.innerHTML = '';
-            document.getElementById('total-registered-badge').innerText = `Total: ${registeredStudents.length}`;
-
-            let filtered = registeredStudents;
-            if(cSearch !== 'ALL') filtered = filtered.filter(s => s.class === cSearch);
-            if(q) filtered = filtered.filter(s => s.id.includes(q) || s.name.includes(q) || s.phone.includes(q));
-
-            if(filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-500 font-bold">No students found.</td></tr>`; return; }
-
-            filtered.forEach((s, idx) => {
-                const realIdx = registeredStudents.indexOf(s);
-                const statusBadge = s.status === 'Deactivated' ? '<span class="bg-red-100 text-red-700 px-2 py-0.5 rounded font-bold text-[10px]">Inactive</span>' : '<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded font-bold text-[10px]">Active</span>';
-                
-                let accBadge = `<span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded text-[10px] font-bold">N/A</span>`;
-                if(s.accommodation === 'Residential') accBadge = `<span class="bg-slate-800 text-amber-400 px-2 py-0.5 rounded text-[10px] font-bold border border-slate-900">Residential</span>`;
-                else if(s.accommodation === 'Non-Residential') accBadge = `<span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded text-[10px] font-bold border border-blue-300">Non-Res</span>`;
-                else if(s.accommodation === 'Day Care') accBadge = `<span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded text-[10px] font-bold border border-purple-300">Day Care</span>`;
-
-                tbody.innerHTML += `
-                    <tr class="border-b border-slate-200 hover:bg-slate-50">
-                        <td class="p-2 border text-center"><img src="${s.photo || 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png'}" class="w-8 h-8 rounded-full object-cover border mx-auto"></td>
-                        <td class="p-3 border font-bold text-slate-800">${s.id}</td><td class="p-3 border font-bold">${s.name}</td>
-                        <td class="p-3 border font-bold text-slate-700">${s.class}</td>
-                        <td class="p-2 border text-center">${accBadge}</td>
-                        <td class="p-3 border font-medium">${s.phone}</td><td class="p-3 border text-center">${statusBadge}</td>
-                        <td class="p-3 border text-center space-x-1 whitespace-nowrap">
-                            <button onclick="openStudentEditModal(${realIdx})" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-2.5 py-1.5 rounded text-[10px] shadow" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                            <button onclick="deleteStudent('${s.id}')" class="bg-red-600 hover:bg-red-700 text-white font-bold px-2.5 py-1.5 rounded text-[10px] shadow" title="Delete"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>
-                `;
-            });
-        }
-
-        let pendingEditPhotoBase64 = null;
-        function previewEditStudentPhoto(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            compressImage(file, 250, 250, 0.7).then(base64 => {
-                pendingEditPhotoBase64 = base64;
-                document.getElementById('edit-std-photo-preview').src = base64;
-            });
-        }
-
-        function openStudentEditModal(realIdx) {
-            const s = registeredStudents[realIdx]; if(!s) return;
-            document.getElementById('edit-std-realindex').value = realIdx;
-            document.getElementById('edit-std-id').value = s.id;
-            document.getElementById('edit-std-name').value = s.name;
-            document.getElementById('edit-std-father').value = s.father || '';
-            document.getElementById('edit-std-class').value = s.class;
-            document.getElementById('edit-std-phone').value = s.phone || '';
-            document.getElementById('edit-std-accommodation').value = s.accommodation || 'Non-Residential';
-            document.getElementById('edit-std-status').value = s.status || 'Active';
-            document.getElementById('edit-std-photo-preview').src = s.photo || 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png';
-            document.getElementById('edit-std-photo-file').value = '';
-            pendingEditPhotoBase64 = null;
-            document.getElementById('student-edit-modal').classList.remove('hidden');
-        }
-        function closeStudentEditModal() { document.getElementById('student-edit-modal').classList.add('hidden'); }
-        
-        function saveEditedStudentData(e) {
-            e.preventDefault();
-            const realIdx = document.getElementById('edit-std-realindex').value;
-            const s = registeredStudents[realIdx]; if(!s) return;
-            const newPhoto = pendingEditPhotoBase64 || s.photo || 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png';
-
-            const updatedData = {
-                id: document.getElementById('edit-std-id').value.trim().toUpperCase(),
-                name: document.getElementById('edit-std-name').value.trim().toUpperCase(),
-                father: document.getElementById('edit-std-father').value.trim().toUpperCase(),
-                class: s.class, phone: document.getElementById('edit-std-phone').value.trim(), 
-                accommodation: document.getElementById('edit-std-accommodation').value,
-                status: document.getElementById('edit-std-status').value, photo: newPhoto
-            };
-            
-            registeredStudents[realIdx] = updatedData;
-            try { localStorage.setItem('m3_db', JSON.stringify(registeredStudents)); } catch(err){}
-            renderStudentDBTable(); db.ref('m3_students/' + updatedData.id).set(updatedData);
-            
-            closeStudentEditModal(); alert('Student data updated successfully!');
-        }
-
-        function deleteStudent(id) {
-            if(confirm('Are you sure you want to PERMANENTLY delete this student?')) {
-                registeredStudents = registeredStudents.filter(s => s.id !== id);
-                try { localStorage.setItem('m3_db', JSON.stringify(registeredStudents)); } catch(e){}
-                renderStudentDBTable();
-                db.ref('m3_students/' + id).remove(); db.ref('m3_results/' + id).remove();
-            }
-        }
-
-        // MARKS ENTRY - SEPARATED BY EXAM & SESSION
-        function calculateStudentResultStats(marksArray, configArray) {
-            let total = 0, mainSum = 0, mainCount = 0, bonus = 0, hasFail = false, anyMarkEntered = false;
-            const activeConfig = configArray || subjectConfig;
-            
-            (marksArray || []).forEach((m, idx) => {
-                if (m !== undefined && m !== null && String(m).trim() !== '' && String(m).trim() !== '-') {
-                    const num = parseFloat(m);
-                    if (!isNaN(num)) {
-                        total += num; anyMarkEntered = true;
-                        const subject = activeConfig[idx] || { full: 100, type: 'Main' };
-                        const percentage = (num / (subject.full||100)) * 100;
-                        let gp = 0;
-                        if (percentage < 33) { hasFail = true; gp = 0; }
-                        else if (percentage >= 80) gp = 5.0; else if (percentage >= 70) gp = 4.0;
-                        else if (percentage >= 60) gp = 3.5; else if (percentage >= 50) gp = 3.0;
-                        else if (percentage >= 40) gp = 2.0; else if (percentage >= 33) gp = 1.0;
-
-                        if (subject.type === 'Optional') { bonus += Math.max(0, gp - 2.0); } 
-                        else { mainSum += gp; mainCount++; }
-                    }
-                }
-            });
-
-            if (!anyMarkEntered) return { total: 0, grade: '-', gpa: '0.00', remarks: 'Pending' };
-            if (hasFail || mainCount === 0) return { total, grade: 'F', gpa: '0.00', remarks: 'Failed' };
-
-            let finalGpa = (mainSum / mainCount) + bonus;
-            if (finalGpa > 5.0) finalGpa = 5.0;
-
-            let grade = 'A+'; let remarks = 'Outstanding';
-            if (finalGpa >= 5.0) { grade = 'A+'; remarks = 'Outstanding'; }
-            else if (finalGpa >= 4.0) { grade = 'A'; remarks = 'Excellent'; }
-            else if (finalGpa >= 3.5) { grade = 'A-'; remarks = 'Very Good'; }
-            else if (finalGpa >= 3.0) { grade = 'B'; remarks = 'Good'; }
-            else if (finalGpa >= 2.0) { grade = 'C'; remarks = 'Satisfactory'; }
-            else if (finalGpa >= 1.0) { grade = 'D'; remarks = 'Needs Improvement'; }
-            else { grade = 'F'; remarks = 'Failed'; }
-
-            return { total, grade, gpa: finalGpa.toFixed(2), remarks };
-        }
-
-        // THIS IS THE MAIN FIX: IT NOW LOADS THE EXACT EXAM RESULTS, NEVER OVERWRITES
-        function loadClassSubjectsAndRender() {
-            const cls = document.getElementById('admin-global-class').value;
-            const ses = document.getElementById('admin-global-session').value;
-            const exm = document.getElementById('admin-global-exam').value;
-
-            if (classSubjectConfig[cls] && classSubjectConfig[cls].length > 0) {
-                currentClassSubjects = [...classSubjectConfig[cls]];
-            } else {
-                currentClassSubjects = [...subjectConfig]; 
-            }
-
-            // Fetch exactly this session and exam results
-            db.ref(`m3_results_history/${ses}/${exm}/${cls}`).once('value').then(snap => {
-                if(snap.exists()) {
-                    excelStudents = Object.values(snap.val());
-                } else {
-                    excelStudents = []; // No results yet, entry panel will be empty
-                }
-                renderExcelTable();
-            });
-        }
-
-        function syncRegisteredStudentsToResults(showAlert = true) {
-            const cls = document.getElementById('admin-global-class').value;
-            const ses = document.getElementById('admin-global-session').value;
-            const exm = document.getElementById('admin-global-exam').value;
-
-            let clsConfig = classSubjectConfig[cls] ? classSubjectConfig[cls] : subjectConfig;
-            let targetLen = clsConfig.length;
-            
-            registeredStudents.filter(s => s.class === cls).forEach(reg => {
-                const existing = excelStudents.find(s => s.id === reg.id);
-                if (!existing) {
-                    excelStudents.push({ id: reg.id, name: reg.name, class: reg.class, session: ses, exam: exm, marks: new Array(targetLen).fill('') });
-                } else { 
-                    existing.name = reg.name; 
-                    if (!existing.marks) existing.marks = [];
-                    while(existing.marks.length < targetLen) existing.marks.push('');
-                }
-            });
-            renderExcelTable(); if(showAlert) alert(`Synced Cadets to ${exm} Board!`);
-        }
-
-        function renderExcelTable() {
-            const cls = document.getElementById('admin-global-class').value;
-            const headerRow = document.getElementById('excel-header-row');
-            const tbody = document.getElementById('excel-table-body');
-            if(!headerRow || !tbody) return;
-            
-            // Only show students currently in excelStudents array (which is filtered by loadClassSubjectsAndRender)
-            const currentStudents = excelStudents;
-            currentStudents.sort((a,b) => parseInt(a.id.replace(/\D/g, '')) - parseInt(b.id.replace(/\D/g, '')));
-
-            if (!classSubjectConfig[cls]) { classSubjectConfig[cls] = [...subjectConfig]; }
-            let activeConfig = classSubjectConfig[cls];
-            currentClassSubjects = activeConfig;
-
-            let headerHTML = `<th class="p-1 border border-slate-700 w-12 text-center">ID</th><th class="p-1 border border-slate-700 w-32">Name</th>`;
-            activeConfig.forEach((subObj, sIdx) => {
-                headerHTML += `<th class="p-1 border border-slate-700 bg-slate-700 text-center min-w-[70px] max-w-[90px]">
-                    <div class="space-y-1">
-                        <div class="flex justify-between gap-1"><input type="text" value="${subObj.name}" class="sub-header-input bg-slate-900 text-amber-300 font-bold p-1 rounded w-full border border-slate-600 text-center text-xs" data-idx="${sIdx}"><button onclick="removeSubjectColumn(${sIdx})" class="text-red-400 hover:text-red-200 font-bold px-0.5 text-xs">×</button></div>
-                        <div class="flex gap-1">
-                            <select onchange="updateSubjectFullMark(${sIdx}, this.value)" class="bg-slate-900 text-white font-bold p-0.5 rounded text-[9px] w-1/2 cursor-pointer border border-slate-600"><option value="100" ${subObj.full==100?'selected':''}>100</option><option value="50" ${subObj.full==50?'selected':''}>50</option></select>
-                            <select onchange="updateSubjectType(${sIdx}, this.value)" class="bg-slate-900 text-amber-100 font-bold p-0.5 rounded text-[9px] w-1/2 cursor-pointer border border-slate-600"><option value="Main" ${subObj.type === 'Main' ? 'selected' : ''}>Main</option><option value="Optional" ${subObj.type === 'Optional' ? 'selected' : ''}>Opt</option></select>
-                        </div>
-                    </div></th>`;
-            });
-            headerHTML += `<th class="p-1 border border-slate-700 bg-amber-600 text-slate-950 text-center w-10">Total</th><th class="p-1 border border-slate-700 bg-amber-600 text-slate-950 text-center w-10">GPA</th><th class="p-1 border border-slate-700 text-center w-8 bg-red-800">Del</th>`;
-            headerRow.innerHTML = headerHTML; tbody.innerHTML = '';
-
-            if (currentStudents.length === 0) { tbody.innerHTML = `<tr><td colspan="${5 + activeConfig.length}" class="p-4 text-center font-bold text-gray-500">No students found here. Click 'Sync Students' to start entering marks!</td></tr>`; return; }
-
-            currentStudents.forEach((s, idx) => {
-                const realIndex = excelStudents.indexOf(s);
-                const stats = calculateStudentResultStats(s.marks || [], activeConfig);
-                let rowHTML = `<tr class="border-b border-gray-300 hover:bg-slate-100 spreadsheet-row"><td class="p-0 border border-gray-300"><input type="text" value="${s.id}" readonly class="ex-id w-full p-1.5 font-bold text-center bg-transparent uppercase text-slate-950 text-[10px]"></td><td class="p-0 border border-gray-300"><input type="text" value="${s.name}" readonly class="ex-name w-full p-1.5 font-bold bg-transparent uppercase text-[10px]"></td>`;
-                activeConfig.forEach((_, sIdx) => {
-                    const markVal = (s.marks && s.marks[sIdx] !== undefined) ? s.marks[sIdx] : '';
-                    rowHTML += `<td class="p-0 border border-gray-300"><input type="text" value="${markVal}" onkeydown="handleEnterNavigation(event, ${sIdx}, ${idx})" class="ex-mark sub-mark-${sIdx} row-idx-${idx} w-full p-2 text-center font-bold text-slate-900 bg-transparent text-[11px] focus:bg-amber-50 focus:outline-none"></td>`;
-                });
-                rowHTML += `<td class="p-1 border border-gray-300 text-center font-black text-amber-700 bg-amber-50">${stats.total}</td><td class="p-1 border border-gray-300 text-center font-black text-slate-900 bg-slate-100">${stats.gpa}</td><td class="p-1 border border-gray-300 text-center"><button onclick="deleteExcelRow(${realIndex})" class="text-red-600 hover:text-red-800 font-bold p-1"><i class="fa-solid fa-trash"></i></button></td></tr>`;
-                tbody.innerHTML += rowHTML;
-            });
-        }
-
-        function handleEnterNavigation(e, colIdx, rowIdx) {
-            if (e.key === 'Enter' || e.key === 'ArrowDown') {
-                e.preventDefault(); 
-                const nextRowInput = document.querySelector(`.sub-mark-${colIdx}.row-idx-${rowIdx + 1}`);
-                if (nextRowInput) { nextRowInput.focus(); nextRowInput.select(); }
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault(); 
-                const prevRowInput = document.querySelector(`.sub-mark-${colIdx}.row-idx-${rowIdx - 1}`);
-                if (prevRowInput) { prevRowInput.focus(); prevRowInput.select(); }
-            }
-        }
-
-        function updateSubjectFullMark(sIdx, newFull) { 
-            const cls = document.getElementById('admin-global-class').value; 
-            classSubjectConfig[cls][sIdx].full = parseInt(newFull); 
-            db.ref('m3_settings/classSubjects').set(classSubjectConfig); 
-            renderExcelTable(); 
-        }
-        function updateSubjectType(sIdx, newType) { 
-            const cls = document.getElementById('admin-global-class').value; 
-            classSubjectConfig[cls][sIdx].type = newType; 
-            db.ref('m3_settings/classSubjects').set(classSubjectConfig); 
-            renderExcelTable(); 
-        }
-        function addSubjectColumn() { 
-            const cls = document.getElementById('admin-global-class').value;
-            saveExcelData(false); 
-            classSubjectConfig[cls].push({ name: `Subject ${classSubjectConfig[cls].length + 1}`, full: 100, type: 'Main' }); 
-            excelStudents.forEach(s => { if(!s.marks) s.marks = []; s.marks.push(''); }); 
-            db.ref('m3_settings/classSubjects').set(classSubjectConfig); 
-            renderExcelTable(); 
-        }
-        function removeSubjectColumn(subIdx) {
-            const cls = document.getElementById('admin-global-class').value;
-            if(classSubjectConfig[cls].length <= 1) { alert('Minimum 1 subject required!'); return; }
-            if(confirm(`Delete "${classSubjectConfig[cls][subIdx].name}" from ${cls}?`)) {
-                saveExcelData(false); classSubjectConfig[cls].splice(subIdx, 1);
-                excelStudents.forEach(s => { if(s.marks) s.marks.splice(subIdx, 1); });
-                db.ref('m3_settings/classSubjects').set(classSubjectConfig); 
-                renderExcelTable();
-            }
-        }
-
-        function deleteExcelRow(realIdx) {
-            if (confirm('Delete this result row?')) {
-                excelStudents.splice(realIdx, 1);
-                renderExcelTable();
-            }
-        }
-
-        // SAVE SPECIFIC EXAM RESULTS TO HISTORY NODE
-        function saveExcelData(showAlert = true) {
-            const cls = document.getElementById('admin-global-class').value;
-            const exm = document.getElementById('admin-global-exam').value;
-            const ses = document.getElementById('admin-global-session').value;
-            
-            document.querySelectorAll('.sub-header-input').forEach((input, i) => { if(classSubjectConfig[cls][i]) classSubjectConfig[cls][i].name = input.value.trim(); });
-            db.ref('m3_settings/classSubjects').set(classSubjectConfig);
-
-            const updatedCurrent = [];
-            
-            document.querySelectorAll('#excel-table-body tr.spreadsheet-row').forEach(row => {
-                const idInput = row.querySelector('.ex-id'); if(!idInput) return;
-                const id = idInput.value.toUpperCase(); const name = row.querySelector('.ex-name').value.toUpperCase();
-                const marks = [];
-                classSubjectConfig[cls].forEach((_, sIdx) => { const mk = row.querySelector(`.sub-mark-${sIdx}`); marks.push(mk ? mk.value.trim() : ''); });
-                updatedCurrent.push({ id, name, class: cls, session: ses, exam: exm, marks });
-            });
-            
-            const updates = {}; 
-            updatedCurrent.forEach(item => { if(item.id) updates[item.id] = item; });
-            
-            db.ref(`m3_results_history/${ses}/${exm}/${cls}`).update(updates).then(() => {
-                db.ref('m3_results').update(updates).then(() => {
-                    excelStudents = updatedCurrent; 
-                    renderExcelTable(); 
-                    if(showAlert) alert(`${cls} ${exm} Results Saved Successfully!`); 
-                });
-            });
-        }
-
-        // ==========================================
-        // ADMIT CARD GENERATOR (NEW SYSTEM)
-        // ==========================================
-        function generateAdmitCards() {
-            const cls = document.getElementById('admit-class').value;
-            const examName = document.getElementById('admit-exam-name').value;
-            const idInput = document.getElementById('admit-ids').value.trim();
-            const containerPreview = document.getElementById('admit-card-container-preview');
-            const containerPrint = document.getElementById('admit-card-container-print');
-            
-            containerPreview.innerHTML = '';
-            containerPrint.innerHTML = '';
-            
-            let studentsToPrint = [];
-            if(idInput) {
-                const ids = idInput.split(',').map(i => i.trim().toUpperCase());
-                studentsToPrint = registeredStudents.filter(s => ids.includes(s.id));
-            } else {
-                studentsToPrint = registeredStudents.filter(s => s.class === cls);
-            }
-            
-            if(studentsToPrint.length === 0) { alert('No students found! Check the Class or IDs.'); return; }
-            studentsToPrint.sort((a,b) => parseInt(a.id.replace(/\D/g, '')) - parseInt(b.id.replace(/\D/g, '')));
-
-            let allCardsHTML = '';
-            studentsToPrint.forEach(student => {
-                allCardsHTML += `
-                    <div class="admit-card-item bg-white border-2 border-[#004d99] rounded-xl overflow-hidden shadow-sm flex flex-col relative" style="height: 135mm;">
-                        <div class="bg-[#004d99] text-white p-3 pl-20 text-center border-b-[5px] border-[#ffcc00] relative">
-                            <img src="${universalLogo}" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); width:55px; height:55px; border-radius:50%; background:white; padding:2px; object-fit:contain;">
-                            <h2 style="margin:0; font-size:16px; text-transform:uppercase; font-weight:bold; font-family:'Cinzel', serif;">${madrasahName}</h2>
-                            <p style="margin:3px 0 0; font-size:11px;">MOHORA, CHANDGAON, CHITTAGONG</p>
-                        </div>
-                        <div style="display:flex; flex-grow:1; position:relative;">
-                            <div style="background:#e6f2ff; color:#004d99; font-weight:bold; font-size:14px; writing-mode:vertical-rl; transform:rotate(180deg); text-align:center; padding:10px 5px; width:30px; border-right:1px solid #cce0ff;">EXAM ADMIT CARD</div>
-                            <div style="padding:15px; display:flex; justify-content:space-between; flex-grow:1;">
-                                <div style="width:70%; line-height:2.2; font-size:14px; font-weight:bold; color:#333;">
-                                    Name: <span style="border-bottom:1px dotted #333; display:inline-block; padding:0 5px; color:#000; width:220px; text-transform:uppercase;">${student.name}</span><br>
-                                    Class: <span style="border-bottom:1px dotted #333; display:inline-block; padding:0 5px; color:#000; width:90px;">${student.class}</span> 
-                                    ID: <span style="border-bottom:1px dotted #333; display:inline-block; padding:0 5px; color:#000; width:70px;">${student.id}</span><br>
-                                    Exam: <span style="border-bottom:1px dotted #333; display:inline-block; padding:0 5px; color:#000; width:220px;">${examName}</span>
-                                </div>
-                                <div style="width:80px; height:100px; border:1px solid #333; display:flex; align-items:center; justify-content:center; font-size:12px; color:gray;">
-                                    <img src="${student.photo || 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png'}" style="width:100%; height:100%; object-fit:cover;">
-                                </div>
-                            </div>
-                        </div>
-                        <div style="padding:10px 15px; display:flex; justify-content:flex-end; align-items:flex-end;">
-                            <div style="border-top:1px solid black; width:130px; text-align:center; font-size:12px; padding-top:5px; font-weight:bold;">Principal Signature</div>
-                        </div>
-                        <div style="background:#004d99; color:white; text-align:center; padding:5px; font-size:12px;">www.rezaemostafa.com</div>
-                    </div>
-                `;
-            });
-            
-            containerPreview.innerHTML = allCardsHTML; // Show preview on screen
-            containerPrint.innerHTML = allCardsHTML; // Store in separate container for print
-        }
-
-        function printAdmitCards() {
-            const container = document.getElementById('admit-card-container-print');
-            if(container.innerHTML.trim() === '') { alert('Please generate Admit Cards first!'); return; }
-            
-            let pageStyle = document.createElement('style');
-            pageStyle.innerHTML = `
-                @media print {
-                    @page { size: A4 portrait; margin: 0 !important; }
-                    body * { visibility: hidden !important; }
-                    #admit-card-container-print, #admit-card-container-print * { visibility: visible !important; }
-                    #admit-card-container-print {
-                        position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; margin: 0 !important; padding: 0 !important;
-                        display: grid !important; grid-template-columns: 1fr 1fr !important; grid-template-rows: 1fr 1fr !important; gap: 15px !important;
-                        padding: 15px !important; width: 210mm !important; box-sizing: border-box !important;
-                    }
-                    .admit-card-item { height: 135mm !important; page-break-inside: avoid !important; }
-                    .admit-card-item:nth-child(4n) { page-break-after: always !important; }
-                }
-            `;
-            document.head.appendChild(pageStyle);
-            window.print();
-            setTimeout(() => { document.head.removeChild(pageStyle); }, 1000);
-        }
-
-        // ==========================================
-        // ATTENDANCE SHEET (ADMIN)
-        // ==========================================
-        function generateAttendanceSheet() {
-            const cls = document.getElementById('attendance-class').value;
-            const month = document.getElementById('attendance-month').value.trim();
-            const printArea = document.getElementById('printable-area');
-
-            if(!cls || !month) { alert('Please enter Month Name and select Class!'); return; }
-
-            let filtered = registeredStudents.filter(s => s.class === cls);
-            if(filtered.length === 0) { alert('No students found in this class!'); return; }
-            filtered.sort((a,b) => parseInt(a.id.replace(/\D/g, '')) - parseInt(b.id.replace(/\D/g, '')));
-
-            let daysHtml = '';
-            for(let i=1; i<=31; i++) { daysHtml += `<th class="border border-slate-600 p-1 text-center w-[20px] bg-slate-100">${i}</th>`; }
-
-            let rowsHtml = '';
-            filtered.forEach((s, idx) => {
-                let emptyCells = '';
-                for(let i=1; i<=31; i++) { emptyCells += `<td class="border border-slate-400 p-1 text-center"></td>`; }
-                rowsHtml += `
-                    <tr class="text-[9px] md:text-[10px] text-slate-900 h-6">
-                        <td class="border border-slate-400 p-1 text-center font-bold">${idx+1}</td>
-                        <td class="border border-slate-400 p-1 text-center font-bold">${s.id}</td>
-                        <td class="border border-slate-400 p-1 font-bold whitespace-nowrap overflow-hidden">${s.name}</td>
-                        <td class="border border-slate-400 p-1 whitespace-nowrap overflow-hidden">${s.father || ''}</td>
-                        ${emptyCells}
-                    </tr>
-                `;
-            });
-
-            const sheetHTML = `
-                <div id="target-attendance-a4-node" class="bg-white p-6 border-[8px] border-slate-800 w-[1123px] min-h-[794px] mx-auto box-border flex flex-col justify-start relative attendance-sheet-wrapper">
-                    <div class="flex items-center justify-between border-b-2 border-slate-800 pb-3 mb-4">
-                        <img src="${universalLogo}" class="w-16 h-16 object-contain">
-                        <div class="text-center flex-grow">
-                            <h1 class="font-brand text-[22px] font-black text-slate-900 uppercase tracking-widest">${madrasahName}</h1>
-                            <h2 class="text-base font-bold text-amber-700 mt-1 uppercase tracking-wide">Monthly Student Attendance Register</h2>
-                        </div>
-                        <div class="text-right text-xs font-bold text-slate-800 space-y-1">
-                            <p>Class: <span class="text-amber-700 uppercase">${cls}</span></p>
-                            <p>Month: <span class="text-amber-700 border-b border-dashed border-slate-500 pb-0.5">${month}</span></p>
-                        </div>
-                    </div>
-                    <table class="w-full border-collapse border-2 border-slate-800">
-                        <thead>
-                            <tr class="bg-slate-800 text-[10px] text-white uppercase tracking-wide">
-                                <th class="border border-slate-600 p-1 w-6 text-center">SL</th>
-                                <th class="border border-slate-600 p-1 w-14 text-center">ID</th>
-                                <th class="border border-slate-600 p-1 text-left w-36">Student Name</th>
-                                <th class="border border-slate-600 p-1 text-left w-36">Father's Name</th>
-                                ${daysHtml}
-                            </tr>
-                        </thead>
-                        <tbody>${rowsHtml}</tbody>
-                    </table>
-                    
-                    <div class="mt-auto pt-8 pb-2 flex justify-between text-xs font-bold text-slate-900 px-4">
-                        <div class="text-center"><div class="w-40 border-t-2 border-slate-700 mb-1"></div><span>Class Teacher Signature</span></div>
-                        <div class="text-center"><div class="w-40 border-t-[2.5px] border-slate-900 mb-1"></div><span>Head Teacher Signature</span></div>
-                    </div>
-                </div>
-            `;
-
-            printArea.innerHTML = sheetHTML + `<div class="mt-4 no-print max-w-xl mx-auto flex justify-center gap-3"><button onclick="executeDirectPrint('target-attendance-a4-node', 'landscape')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3.5 px-8 rounded-xl w-full shadow-lg transition"><i class="fa-solid fa-print mr-2"></i> Print Attendance Sheet</button><button onclick="document.getElementById('printable-area').classList.add('hidden')" class="bg-gray-600 text-white font-bold py-3.5 px-5 rounded-xl shadow-lg transition">Close</button></div>`;
-            printArea.classList.remove('hidden');
-            printArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        // ==========================================
-        // SETTINGS & PUBLISH
-        // ==========================================
-        function saveSettings() {
-            const fileInput = document.getElementById('universal-logo-file');
-            if (fileInput.files && fileInput.files[0]) {
-                compressImage(fileInput.files[0], 250, 250).then(b64 => {
-                    db.ref('m3_settings/logo').set(b64); localStorage.setItem('m3_logo', b64);
-                    alert('Settings & Logo Saved!'); applyAdminUniversalLogo();
-                });
-            } else { alert('Madrasah Name is fixed! No changes made.'); }
-        }
-        function changeAdminPassword() {
-            const newPass = document.getElementById('new-admin-pass').value.trim();
-            if(newPass) { localStorage.setItem('m3_pass', newPass); alert('Password Updated!'); }
-        }
-        function loadPublishSettings() {
-            if(document.getElementById('admin-publish-status')) document.getElementById('admin-publish-status').value = resultPublishStatus;
-            if(document.getElementById('admin-publish-datetime')) document.getElementById('admin-publish-datetime').value = resultPublishDatetime;
-        }
-        function savePublishSettings() {
-            resultPublishStatus = document.getElementById('admin-publish-status').value;
-            resultPublishDatetime = document.getElementById('admin-publish-datetime').value;
-            db.ref('m3_settings/publishStatus').set(resultPublishStatus);
-            db.ref('m3_settings/publishDatetime').set(resultPublishDatetime);
-            alert('Settings synced globally!');
-        }
-        function clearAllSystemStorageWithPassword() {
-            const pass = prompt('Enter Admin Password to WIPE ALL CLOUD DATA:');
-            if (pass === (localStorage.getItem('m3_pass') || '1234')) {
-                db.ref('m3_students').remove(); db.ref('m3_results').remove(); db.ref('m3_results_history').remove();
-                registeredStudents = []; excelStudents = [];
-                localStorage.removeItem('m3_db'); localStorage.removeItem('m3_results');
-                renderStudentDBTable(); renderExcelTable(); alert('All data wiped!');
-            }
-        }
-
-        function executeDirectPrint(targetNodeId, orientation) {
-            let pageStyle = document.getElementById('dynamic-print-style');
-            if (!pageStyle) {
-                pageStyle = document.createElement('style');
-                pageStyle.id = 'dynamic-print-style';
-                document.head.appendChild(pageStyle);
-            }
-            pageStyle.innerHTML = `
-                @media print {
-                    @page { size: A4 ${orientation}; margin: 0 !important; }
-                    html, body { width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
-                    #${targetNodeId} {
-                        width: ${orientation === 'portrait' ? '794px' : '1123px'} !important;
-                        height: ${orientation === 'portrait' ? '1060px' : '794px'} !important;
-                        max-height: ${orientation === 'portrait' ? '1060px' : '794px'} !important;
-                        margin: 0 auto !important;
-                        margin-top: 15px !important;
-                        transform: scale(0.96) !important;
-                        transform-origin: top center !important;
-                    }
-                }
-            `;
-            setTimeout(() => { window.print(); setTimeout(() => { if (pageStyle) pageStyle.innerHTML = ''; }, 1000); }, 300);
-        }
-    </script>
-</body>
-</html>
+        let universalLogo = localStorage.getItem('m3_logo') || '
