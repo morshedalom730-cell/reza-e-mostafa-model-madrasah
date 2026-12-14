@@ -316,6 +316,7 @@
                 </div>
                 <div><label class="block font-bold mb-1 text-slate-600">Student ID</label><input type="text" id="edit-std-id" required class="w-full p-2 border border-slate-300 rounded-lg font-bold uppercase outline-none"></div>
                 <div><label class="block font-bold mb-1 text-slate-600">Student Name</label><input type="text" id="edit-std-name" required class="w-full p-2 border border-slate-300 rounded-lg font-bold uppercase outline-none"></div>
+                <div><label class="block font-bold mb-1 text-slate-600">Father's Name</label><input type="text" id="edit-std-father" class="w-full p-2 border border-slate-300 rounded-lg font-bold uppercase outline-none"></div>
                 <div class="grid grid-cols-2 gap-3">
                     <div><label class="block font-bold mb-1 text-slate-600">Class</label><input type="text" id="edit-std-class" readonly class="w-full p-2 border border-slate-300 rounded-lg font-bold bg-slate-100 outline-none"></div>
                     <div>
@@ -364,12 +365,15 @@
         let excelStudents = [];
         let currentMarksMode = 'entry';
 
-        // Error proof parsing for localStorage
         let registeredStudents = [];
         try { 
             const dbData = localStorage.getItem('m3_db');
             if(dbData) registeredStudents = JSON.parse(dbData);
         } catch(e) { registeredStudents = []; }
+
+        function hasValidMarks(record) {
+            return record && Array.isArray(record.marks) && record.marks.some(m => String(m).trim() !== '' && String(m).trim() !== '-');
+        }
 
         function checkAdminLogin() {
             try {
@@ -438,7 +442,7 @@
             });
         }
 
-        // REGISTRATION & STUDENTS
+        // REGISTRATION & STUDENTS (Fixed: now saves Father's Name & Accommodation)
         async function handleRegisterStudent(e) {
             e.preventDefault();
             const btn = document.getElementById('reg-submit-btn'); const origText = btn.innerHTML;
@@ -447,8 +451,10 @@
             try {
                 const id = document.getElementById('reg-id').value.trim().toUpperCase();
                 const name = document.getElementById('reg-name').value.trim().toUpperCase();
+                const father = document.getElementById('reg-father').value.trim().toUpperCase();
                 const stdClass = document.getElementById('reg-class').value;
                 const phone = document.getElementById('reg-phone').value.trim() || 'N/A';
+                const accommodation = document.getElementById('reg-accommodation').value;
                 const status = document.getElementById('reg-status').value;
                 const photoInput = document.getElementById('reg-photo-file');
 
@@ -457,13 +463,17 @@
                 let photoBase64 = 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png';
                 if (photoInput.files && photoInput.files[0]) photoBase64 = await compressImage(photoInput.files[0], 250, 250, 0.7);
 
-                const newStudent = { id, name, class: stdClass, phone, status, photo: photoBase64 };
+                const newStudent = { id, name, father, class: stdClass, phone, accommodation, status, photo: photoBase64 };
                 registeredStudents.unshift(newStudent);
                 try { localStorage.setItem('m3_db', JSON.stringify(registeredStudents)); } catch(err){}
                 
                 renderStudentDBTable();
                 db.ref('m3_students/' + id).set(newStudent).catch(err => console.error(err));
-                document.getElementById('reg-name').value = ''; document.getElementById('reg-id').value = ''; document.getElementById('reg-phone').value = ''; photoInput.value = '';
+                document.getElementById('reg-name').value = '';
+                document.getElementById('reg-father').value = '';
+                document.getElementById('reg-id').value = '';
+                document.getElementById('reg-phone').value = '';
+                photoInput.value = '';
                 alert(`Student ${name} registered successfully!`);
             } catch (error) { alert(error.message); }
             btn.innerHTML = origText; btn.disabled = false;
@@ -483,7 +493,7 @@
 
             if(filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-500 font-bold">No students found.</td></tr>`; return; }
 
-            filtered.forEach((s, idx) => {
+            filtered.forEach((s) => {
                 const realIdx = registeredStudents.indexOf(s);
                 const statusBadge = s.status === 'Deactivated' ? '<span class="bg-red-100 text-red-700 px-2 py-0.5 rounded font-bold text-[10px]">Inactive</span>' : '<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded font-bold text-[10px]">Active</span>';
                 tbody.innerHTML += `
@@ -512,6 +522,7 @@
             document.getElementById('edit-std-realindex').value = realIdx;
             document.getElementById('edit-std-id').value = s.id;
             document.getElementById('edit-std-name').value = s.name;
+            document.getElementById('edit-std-father').value = s.father || '';
             document.getElementById('edit-std-class').value = s.class;
             document.getElementById('edit-std-status').value = s.status || 'Active';
             document.getElementById('edit-std-photo-preview').src = s.photo || 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png';
@@ -526,7 +537,14 @@
             const realIdx = document.getElementById('edit-std-realindex').value;
             const s = registeredStudents[realIdx]; if(!s) return;
             const newPhoto = pendingEditPhotoBase64 || s.photo || 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png';
-            const updatedData = { id: document.getElementById('edit-std-id').value.trim().toUpperCase(), name: document.getElementById('edit-std-name').value.trim().toUpperCase(), class: s.class, status: document.getElementById('edit-std-status').value, photo: newPhoto };
+            const updatedData = {
+                id: document.getElementById('edit-std-id').value.trim().toUpperCase(),
+                name: document.getElementById('edit-std-name').value.trim().toUpperCase(),
+                father: document.getElementById('edit-std-father').value.trim().toUpperCase(),
+                class: s.class,
+                status: document.getElementById('edit-std-status').value,
+                photo: newPhoto
+            };
             registeredStudents[realIdx] = Object.assign(s, updatedData);
             try { localStorage.setItem('m3_db', JSON.stringify(registeredStudents)); } catch(err){}
             renderStudentDBTable(); db.ref('m3_students/' + updatedData.id).set(registeredStudents[realIdx]);
@@ -598,6 +616,21 @@
             loadClassSubjectsAndRender();
         }
 
+        function captureCurrentTableInputs() {
+            const cls = document.getElementById('admin-global-class').value;
+            const activeConfig = classSubjectConfig[cls] || currentClassSubjects;
+            document.querySelectorAll('.sub-header-input').forEach((input, i) => {
+                if (activeConfig[i]) activeConfig[i].name = input.value.trim() || `Subject ${i + 1}`;
+            });
+            document.querySelectorAll('#excel-table-body tr.spreadsheet-row').forEach(row => {
+                const id = row.querySelector('.ex-id')?.value.trim().toUpperCase();
+                const student = excelStudents.find(s => s.id === id);
+                if (student) {
+                    student.marks = activeConfig.map((_, sIdx) => row.querySelector(`.sub-mark-${sIdx}`)?.value.trim() || '');
+                }
+            });
+        }
+
         function loadClassSubjectsAndRender() {
             const cls = document.getElementById('admin-global-class').value;
             const ses = document.getElementById('admin-global-session').value;
@@ -608,15 +641,16 @@
 
             db.ref(`m3_results_history/${ses}/${exm}/${cls}`).once('value').then(snap => {
                 const historyData = snap.exists() ? snap.val() : {};
-                const historyStudents = Object.values(historyData);
                 
                 if (currentMarksMode === 'edit') {
-                    excelStudents = historyStudents;
+                    // Only show students who actually have at least one valid mark saved
+                    excelStudents = Object.values(historyData).filter(rec => hasValidMarks(rec));
                 } else {
                     const allInClass = registeredStudents.filter(s => s.class === cls);
                     excelStudents = [];
                     allInClass.forEach(reg => {
-                        if(!historyData[reg.id]) {
+                        // Treat empty/blank saved rows as ungraded so they stay ready in New Entry
+                        if (!hasValidMarks(historyData[reg.id])) {
                             excelStudents.push({ id: reg.id, name: reg.name, class: reg.class, session: ses, exam: exm, marks: new Array(currentClassSubjects.length).fill('') });
                         }
                     });
@@ -632,7 +666,7 @@
             if(!headerRow || !tbody) return;
             
             const currentStudents = excelStudents;
-            currentStudents.sort((a,b) => parseInt(a.id.replace(/\D/g, '')) - parseInt(b.id.replace(/\D/g, '')));
+            currentStudents.sort((a,b) => (parseInt(a.id.replace(/\D/g, '')) || 0) - (parseInt(b.id.replace(/\D/g, '')) || 0));
 
             if (!classSubjectConfig[cls]) { classSubjectConfig[cls] = [...subjectConfig]; }
             let activeConfig = classSubjectConfig[cls];
@@ -686,21 +720,40 @@
             }
         }
 
-        function updateSubjectFullMark(sIdx, newFull) { const cls = document.getElementById('admin-global-class').value; classSubjectConfig[cls][sIdx].full = parseInt(newFull); db.ref('m3_settings/classSubjects').set(classSubjectConfig); renderExcelTable(); }
-        function updateSubjectType(sIdx, newType) { const cls = document.getElementById('admin-global-class').value; classSubjectConfig[cls][sIdx].type = newType; db.ref('m3_settings/classSubjects').set(classSubjectConfig); renderExcelTable(); }
+        function updateSubjectFullMark(sIdx, newFull) {
+            const cls = document.getElementById('admin-global-class').value;
+            captureCurrentTableInputs();
+            classSubjectConfig[cls][sIdx].full = parseInt(newFull);
+            db.ref('m3_settings/classSubjects').set(classSubjectConfig);
+            renderExcelTable();
+        }
+        function updateSubjectType(sIdx, newType) {
+            const cls = document.getElementById('admin-global-class').value;
+            captureCurrentTableInputs();
+            classSubjectConfig[cls][sIdx].type = newType;
+            db.ref('m3_settings/classSubjects').set(classSubjectConfig);
+            renderExcelTable();
+        }
+        // Fixed: NEVER auto-saves empty marks when adding a subject
         function addSubjectColumn() { 
             const cls = document.getElementById('admin-global-class').value;
-            saveExcelData(false); classSubjectConfig[cls].push({ name: `Subject ${classSubjectConfig[cls].length + 1}`, full: 100, type: 'Main' }); 
+            if (!classSubjectConfig[cls]) classSubjectConfig[cls] = [...subjectConfig];
+            captureCurrentTableInputs();
+            classSubjectConfig[cls].push({ name: `Subject ${classSubjectConfig[cls].length + 1}`, full: 100, type: 'Main' }); 
             excelStudents.forEach(s => { if(!s.marks) s.marks = []; s.marks.push(''); }); 
-            db.ref('m3_settings/classSubjects').set(classSubjectConfig); renderExcelTable(); 
+            db.ref('m3_settings/classSubjects').set(classSubjectConfig);
+            renderExcelTable(); 
         }
+        // Fixed: NEVER auto-saves empty marks when removing a subject
         function removeSubjectColumn(subIdx) {
             const cls = document.getElementById('admin-global-class').value;
             if(classSubjectConfig[cls].length <= 1) { alert('Minimum 1 subject required!'); return; }
             if(confirm(`Delete "${classSubjectConfig[cls][subIdx].name}"?`)) {
-                saveExcelData(false); classSubjectConfig[cls].splice(subIdx, 1);
+                captureCurrentTableInputs();
+                classSubjectConfig[cls].splice(subIdx, 1);
                 excelStudents.forEach(s => { if(s.marks) s.marks.splice(subIdx, 1); });
-                db.ref('m3_settings/classSubjects').set(classSubjectConfig); renderExcelTable();
+                db.ref('m3_settings/classSubjects').set(classSubjectConfig);
+                renderExcelTable();
             }
         }
 
@@ -719,32 +772,58 @@
             }
         }
 
-        function saveExcelData(showAlert = true) {
+        // Fixed: Only saves rows with marks, and warns before overwriting existing saved results
+        async function saveExcelData(showAlert = true) {
             const cls = document.getElementById('admin-global-class').value;
             const exm = document.getElementById('admin-global-exam').value;
             const ses = document.getElementById('admin-global-session').value;
             
-            document.querySelectorAll('.sub-header-input').forEach((input, i) => { if(classSubjectConfig[cls][i]) classSubjectConfig[cls][i].name = input.value.trim(); });
+            document.querySelectorAll('.sub-header-input').forEach((input, i) => {
+                if(classSubjectConfig[cls][i]) classSubjectConfig[cls][i].name = input.value.trim() || `Subject ${i + 1}`;
+            });
             db.ref('m3_settings/classSubjects').set(classSubjectConfig);
 
             const updatedCurrent = [];
-            
             document.querySelectorAll('#excel-table-body tr.spreadsheet-row').forEach(row => {
                 const idInput = row.querySelector('.ex-id'); if(!idInput) return;
-                const id = idInput.value.toUpperCase(); const name = row.querySelector('.ex-name').value.toUpperCase();
+                const id = idInput.value.toUpperCase();
+                const name = row.querySelector('.ex-name').value.toUpperCase();
                 const marks = [];
-                classSubjectConfig[cls].forEach((_, sIdx) => { const mk = row.querySelector(`.sub-mark-${sIdx}`); marks.push(mk ? mk.value.trim() : ''); });
+                classSubjectConfig[cls].forEach((_, sIdx) => {
+                    const mk = row.querySelector(`.sub-mark-${sIdx}`);
+                    marks.push(mk ? mk.value.trim() : '');
+                });
+                const hasAnyMark = marks.some(m => m !== '' && m !== '-');
+                // In New Entry mode, ignore completely blank rows so they stay in New Entry
+                if (currentMarksMode === 'entry' && !hasAnyMark) return;
                 updatedCurrent.push({ id, name, class: cls, session: ses, exam: exm, marks });
             });
             
-            if(updatedCurrent.length === 0 && currentMarksMode === 'entry') return;
+            if (updatedCurrent.length === 0) {
+                if (showAlert) alert('অন্তত একজন শিক্ষার্থীর মার্কস লিখুন!');
+                return;
+            }
+
+            // Check if any existing saved results exist for this Session + Exam + Class
+            const snap = await db.ref(`m3_results_history/${ses}/${exm}/${cls}`).once('value');
+            const existingData = snap.exists() ? snap.val() : {};
+            const existingGradedIds = updatedCurrent
+                .filter(item => hasValidMarks(existingData[item.id]))
+                .map(item => item.id);
+
+            if (existingGradedIds.length > 0) {
+                const proceed = confirm(
+                    `সতর্কতা: ${cls} - ${exm} (${ses})-এ ${existingGradedIds.length} জন শিক্ষার্থীর মার্কস আগে থেকেই সেভ করা আছে!\n\nআপনি কি নতুন মার্কস দিয়ে সেগুলো আপডেট/সেভ করতে চান?`
+                );
+                if (!proceed) return;
+            }
 
             const updates = {}; 
             updatedCurrent.forEach(item => { if(item.id) updates[item.id] = item; });
             
             db.ref(`m3_results_history/${ses}/${exm}/${cls}`).update(updates).then(() => {
                 db.ref('m3_results').update(updates).then(() => {
-                    if(showAlert) alert(`Results Saved!`); 
+                    if(showAlert) alert(`${updatedCurrent.length} জন শিক্ষার্থীর মার্কস সেভ হয়েছে! (View & Edit ট্যাবে দেখতে পাবেন)`); 
                     loadClassSubjectsAndRender(); 
                 });
             });
@@ -769,7 +848,7 @@
             }
             
             if(studentsToPrint.length === 0) { alert('No students found! Check the Class or IDs.'); return; }
-            studentsToPrint.sort((a,b) => parseInt(a.id.replace(/\D/g, '')) - parseInt(b.id.replace(/\D/g, '')));
+            studentsToPrint.sort((a,b) => (parseInt(a.id.replace(/\D/g, '')) || 0) - (parseInt(b.id.replace(/\D/g, '')) || 0));
 
             let allCardsHTML = '';
             studentsToPrint.forEach(student => {
@@ -852,7 +931,7 @@
             if(!cls || !month) { alert('Please enter Month Name and select Class!'); return; }
             let filtered = registeredStudents.filter(s => s.class === cls);
             if(filtered.length === 0) { alert('No students found in this class!'); return; }
-            filtered.sort((a,b) => parseInt(a.id.replace(/\D/g, '')) - parseInt(b.id.replace(/\D/g, '')));
+            filtered.sort((a,b) => (parseInt(a.id.replace(/\D/g, '')) || 0) - (parseInt(b.id.replace(/\D/g, '')) || 0));
             let daysHtml = ''; for(let i=1; i<=31; i++) { daysHtml += `<th class="border border-slate-600 p-1 text-center w-[20px] bg-slate-100">${i}</th>`; }
             let rowsHtml = '';
             filtered.forEach((s, idx) => {
